@@ -1,0 +1,44 @@
+name: Calendar Sync
+
+on:
+  schedule:
+    - cron: "0 * * * *"   # de hora em hora
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Rodar em modo DRY_RUN (não escreve nada)"
+        type: boolean
+        default: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - run: pip install -r requirements.txt
+
+      - name: Run sync
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
+          GOOGLE_SA_KEY_JSON: ${{ secrets.GOOGLE_SA_KEY_JSON }}
+          GOOGLE_CALENDAR_ID: ${{ secrets.GOOGLE_CALENDAR_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          ICAL_TOKEN_ARAUCARIA: ${{ secrets.ICAL_TOKEN_ARAUCARIA }}
+          ICAL_TOKEN_XAXIM: ${{ secrets.ICAL_TOKEN_XAXIM }}
+          ICAL_TOKEN_BROMELIA: ${{ secrets.ICAL_TOKEN_BROMELIA }}
+          ICAL_TOKEN_ERVA_MATE: ${{ secrets.ICAL_TOKEN_ERVA_MATE }}
+          AIRBNB_ICAL_ARAUCARIA: ${{ secrets.AIRBNB_ICAL_ARAUCARIA }}
+          AIRBNB_ICAL_BROMELIA: ${{ secrets.AIRBNB_ICAL_BROMELIA }}
+          AIRBNB_ICAL_ERVA_MATE: ${{ secrets.AIRBNB_ICAL_ERVA_MATE }}
+          AIRBNB_ICAL_XAXIM: ${{ secrets.AIRBNB_ICAL_XAXIM }}
+          AIRBNB_ICAL_CHALE_ALPES: ${{ secrets.AIRBNB_ICAL_CHALE_ALPES }}
+          BOOKING_ICAL_CHALE_ALPES: ${{ secrets.BOOKING_ICAL_CHALE_ALPES }}
+        run: python main.py
