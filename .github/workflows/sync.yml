@@ -1,8 +1,8 @@
+# Sem agendamento aqui de proposito: o GitHub desliga "schedule" de repositorio parado ha 60 dias.
+# Quem pede a rodada de hora em hora (e avisa se parar) e o fluxo "Calendar Sync — Disparador" no n8n.
 name: Calendar Sync
 
 on:
-  schedule:
-    - cron: "0 * * * *"   # de hora em hora
   workflow_dispatch:
     inputs:
       dry_run:
