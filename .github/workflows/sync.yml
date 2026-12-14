@@ -10,6 +10,11 @@ on:
         type: boolean
         default: false
 
+# uma rodada por vez: GitHub e n8n podem pedir ao mesmo tempo (SPEC v4, P3)
+concurrency:
+  group: calendar-sync
+  cancel-in-progress: false
+
 jobs:
   sync:
     runs-on: ubuntu-latest
